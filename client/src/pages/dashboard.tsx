@@ -31,16 +31,16 @@ export default function Dashboard() {
   
   // Fetch workflow counts
   const sendGuardQuery = useRecords(
-    isConfigured ? "(permission.eq.Waiting,removed.is.false),(permission.eq.Objection,Objection_nai.is.true,removed.is.false)" : undefined
+    isConfigured ? "sendguard" : undefined
   );
   const manualReplyQuery = useRecords(
-    isConfigured ? "permission.eq.Manual Handle,replied.is.false,removed.is.false" : undefined
+    isConfigured ? "manual-reply" : undefined
   );
   const escalationQuery = useRecords(
-    isConfigured ? "escalation.is.true,Escalated_replied.is.false,removed.is.false" : undefined
+    isConfigured ? "escalation" : undefined
   );
   const importantQuery = useRecords(
-    isConfigured ? "important.is.true,Important_replied.is.false,removed.is.false" : undefined
+    isConfigured ? "important" : undefined
   );
 
   // Calculate chart data

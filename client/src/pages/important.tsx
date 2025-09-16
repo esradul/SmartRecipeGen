@@ -12,7 +12,7 @@ export default function Important() {
     await updateRecord.mutateAsync({ id, updates });
   };
 
-  const filter = "important.is.true,Important_replied.is.false,removed.is.false";
+  const filter = "important";
 
   return (
     <AppLayout title="Important Workflow">

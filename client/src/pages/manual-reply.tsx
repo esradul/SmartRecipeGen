@@ -12,7 +12,7 @@ export default function ManualReply() {
     await updateRecord.mutateAsync({ id, updates });
   };
 
-  const filter = "permission.eq.Manual Handle,replied.is.false,removed.is.false";
+  const filter = "manual-reply";
 
   return (
     <AppLayout title="Manual Reply Workflow">

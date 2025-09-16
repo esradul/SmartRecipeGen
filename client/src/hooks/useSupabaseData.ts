@@ -15,7 +15,28 @@ export function useSupabaseData() {
     let query = supabaseClient.from(config.tableName).select('*');
     
     if (filter) {
-      query = query.or(filter);
+      // Apply the filter based on common workflow patterns
+      switch (filter) {
+        case 'sendguard':
+          query = query.or('and(permission.eq.Waiting,removed.is.false),and(permission.eq.Objection,Objection_nai.is.true,removed.is.false)');
+          break;
+        case 'manual-reply':
+          query = query.eq('permission', 'Manual Handle').eq('replied', false).eq('removed', false);
+          break;
+        case 'escalation':
+          query = query.eq('escalation', true).eq('Escalated_replied', false).eq('removed', false);
+          break;
+        case 'important':
+          query = query.eq('important', true).eq('Important_replied', false).eq('removed', false);
+          break;
+        case 'recovery':
+          query = query.or('permission.eq.Cancel,removed.eq.true');
+          break;
+        default:
+          // For custom filters, use the raw filter string
+          query = query.or(filter);
+          break;
+      }
     }
 
     const { data, error } = await query.order('created_at', { ascending: false });

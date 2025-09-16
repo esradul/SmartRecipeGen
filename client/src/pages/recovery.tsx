@@ -37,7 +37,7 @@ export default function Recovery() {
     });
   };
 
-  const filter = "or(permission.eq.Cancel,removed.is.true)";
+  const filter = "recovery";
 
   return (
     <AppLayout title="Data Recovery">

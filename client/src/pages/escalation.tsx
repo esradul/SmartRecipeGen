@@ -12,7 +12,7 @@ export default function Escalation() {
     await updateRecord.mutateAsync({ id, updates });
   };
 
-  const filter = "escalation.is.true,Escalated_replied.is.false,removed.is.false";
+  const filter = "escalation";
 
   return (
     <AppLayout title="Escalation Workflow">

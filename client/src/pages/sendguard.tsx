@@ -12,7 +12,7 @@ export default function SendGuard() {
     await updateRecord.mutateAsync({ id, updates });
   };
 
-  const filter = "(permission.eq.Waiting,removed.is.false),(permission.eq.Objection,Objection_nai.is.true,removed.is.false)";
+  const filter = "sendguard";
 
   return (
     <AppLayout title="SendGuard Workflow">
